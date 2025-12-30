@@ -124,7 +124,7 @@
       align-items: center;
       justify-content: center;
     }
-
+    
 
     .left_1 {
       font-size: 18px;
@@ -221,10 +221,8 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FXAAShader.js"></script>
 
   <!-- icon -->
-  <link rel='stylesheet'
-    href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
-  <link rel='stylesheet'
-    href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
   <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-rounded/css/uicons-bold-rounded.css'>
 
 </head>
@@ -283,8 +281,7 @@
     <table width="100%">
       <tr>
         <td><span class="left_1"></span></td>
-        <td style="width:30px"> <button class="btn btn-outline-secondary btn-sm" onclick="close_div()"> <i
-              class="fi fi-br-cross"></i></button></td>
+        <td style="width:30px"> <button class="btn btn-outline-secondary btn-sm" onclick="close_div()"> <i class="fi fi-br-cross"></i></button></td>
       </tr>
     </table>
     <span class="left_2"></span><br />
@@ -326,11 +323,9 @@
 
     let points = [];
     // 創建場景
-
-
     const scene = new THREE.Scene();
-   const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.001, 100);
-    camera.position.set(0, 1, 2); // 初始鏡頭位置
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100)
+    camera.position.set(0, 0, 0); //設定鏡頭位置
     camera.lookAt(0, 0, 0); //鏡頭對準場景
 
     const renderer = new THREE.WebGLRenderer({
@@ -342,38 +337,27 @@
     renderer.outputEncoding = THREE.sRGBEncoding;
     document.body.appendChild(renderer.domElement);
 
-    renderer.setClearColor(0xA4A4A7, 1); // 設定背景顏色
+    renderer.setClearColor(0x000000, 1); // 設定背景顏色
 
     // 添加燈光
-    // const light1 = new THREE.DirectionalLight(0xffffff, 2);
-    // light1.position.set(0, 100, 0).normalize();
-    // scene.add(light1);
+    const light1 = new THREE.DirectionalLight(0xffffff, 1.5);
+    light1.position.set(0, 100, 0).normalize();
+    scene.add(light1);
 
-    // const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5); // 調整光強度
-    // directionalLight.position.set(0, 1, 1).normalize();
-    // scene.add(directionalLight);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5); // 調整光強度
+    directionalLight.position.set(0, 1, 1).normalize();
+    scene.add(directionalLight);
 
-    // const ambientLight = new THREE.AmbientLight(0x404040, 3); // 調整環境光強度
-    // scene.add(ambientLight);
-
-    const directionalLight1 = new THREE.DirectionalLight(0xffffff, 2);
-    directionalLight1.position.set(0, 100, 0);
-    scene.add(directionalLight1);
-
-    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 1.5);
-    directionalLight2.position.set(0, 1, 1);
-    scene.add(directionalLight2);
-
-    const ambientLight = new THREE.AmbientLight(0x404040, 3);
+    const ambientLight = new THREE.AmbientLight(0x404040, 5); // 調整環境光強度
     scene.add(ambientLight);
 
-    // const pointLight = new THREE.PointLight(0xffffff, 1);
-    // pointLight.position.set(5, 5, 5);
-    // scene.add(pointLight);
+    const pointLight = new THREE.PointLight(0xffffff, 1);
+    pointLight.position.set(5, 5, 5);
+    scene.add(pointLight);
 
-    // const pointLight2 = new THREE.PointLight(0xffffff, 1);
-    // pointLight2.position.set(-5, -5, -5);
-    // scene.add(pointLight2);
+    const pointLight2 = new THREE.PointLight(0xffffff, 1);
+    pointLight2.position.set(-5, -5, -5);
+    scene.add(pointLight2);
 
     // 初始化 EffectComposer & OutlinePass
     const composer = new THREE.EffectComposer(renderer);
@@ -394,29 +378,19 @@
     composer.addPass(fxaaPass);
 
     // 創建 OrbitControls 以實現相機控制
-    // const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    // controls.enableDamping = true; // 啟用阻尼效果（慣性）
-    // controls.dampingFactor = 0.25;
-    // controls.screenSpacePanning = true; // 禁用屏幕空間平移
-    // controls.enablePan = true; // 禁用平移
-    // controls.minPolarAngle = 0; // 設定為 0，允許完整翻轉
-    // controls.maxPolarAngle = Math.PI * 2; // 設為 360°，允許完全翻轉
-    // controls.minDistance = 0.1; // 設定最小縮放距離
-    // controls.maxDistance = 1000; // 設定最大縮放距離
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; // 啟用阻尼效果（慣性）
+    controls.dampingFactor = 0.25;
+    controls.screenSpacePanning = true; // 禁用屏幕空間平移
+    controls.enablePan = true; // 禁用平移
+    controls.minPolarAngle = 0; // 設定為 0，允許完整翻轉
+    controls.maxPolarAngle = Math.PI * 2; // 設為 360°，允許完全翻轉
+    controls.minDistance = 0.1; // 設定最小縮放距離
+    controls.maxDistance = 1000; // 設定最大縮放距離
 
-    // controls.autoRotate = false; // 可設為 true 讓相機自動旋轉
-    // controls.autoRotateSpeed = 1.0; // 旋轉速度
-    // controls.target.set(0, 0, 0); // 設定旋轉中心
-
-    //旋轉控制
-    const controls = new THREE.TrackballControls(camera, renderer.domElement);
-    controls.rotateSpeed = 3.0; // 旋轉速度
-    controls.zoomSpeed = 1.2; // 縮放速度
-    controls.panSpeed = 0.8; // 平移速度
-    controls.noZoom = false; // 啟用縮放
-    controls.noPan = false; // 啟用平移
-    controls.staticMoving = false;
-    controls.dynamicDampingFactor = 0.3;
+    controls.autoRotate = false; // 可設為 true 讓相機自動旋轉
+    controls.autoRotateSpeed = 1.0; // 旋轉速度
+    controls.target.set(0, 0, 0); // 設定旋轉中心
 
     const objects = [];
     // camera.position.x = 2.3 //3D模型的左手
@@ -437,17 +411,17 @@
     let object;
 
     // http://demo2.im.ukn.edu.tw/~meridians/untitled6.glb
-    loader.load('https://cloudtcms3.s3.amazonaws.com/3d/meridian_acupoint.glb', function (gltf) {
+    loader.load('https://cloudtcms3.s3.amazonaws.com/3d/meridian_acupoint.glb', function(gltf) {
 
       object = gltf.scene;
       console.log(object)
-
+object.position.y=-0.9;
       objects.push(object);
       object.scale.set(1, 1, 1); // 設定為原始大小，可以根據需要調整
       scene.add(object);
 
       animate();
-    }, undefined, function (error) {
+    }, undefined, function(error) {
       console.error('An error happened:', error);
     });
 
@@ -487,11 +461,11 @@
           //   outlinePass.selectedObjects = [];
           // }, 500);
           let num = 0;
-          let aaa = setInterval(function () {
+          let aaa = setInterval(function() {
 
             // console.log(num)
             if (num === 0 || num % 2 === 0) {
-
+              
               outlinePass.selectedObjects = [selectedObject]; // 設置光暈
               num++
             } else {
@@ -572,7 +546,7 @@
           obj.material = targetColor // 將顏色變更
           // console.log(object)
           // 在 500ms 後將顏色恢復為原始顏色
-          setTimeout(function () {
+          setTimeout(function() {
             obj.material.color.copy(originalColor);
             outlinePass.selectedObjects = [];
           }, 500);
@@ -685,7 +659,7 @@
             console.log(oll_color)
             // 在 500ms 後將顏色恢復為原始顏色
             let num = 0;
-            let aaa = setInterval(function () {
+            let aaa = setInterval(function() {
 
               // console.log(num)
               if (num === 0 || num % 2 === 0) {
